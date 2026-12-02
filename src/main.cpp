@@ -37,10 +37,19 @@
 #define HARDWARE_TYPE MD_MAX72XX::FC16_HW
 #define MAX_DEVICES   4      // Matriz 1: 4 modulos (8x32)
 #define MAX_DEVICES2  4      // Matriz 2: 4 modulos (8x32)
-#define CLK_PIN       18     // Reloj compartido por ambas matrices
-#define DATA_PIN      17     // Datos compartido por ambas matrices
-#define CS_PIN        16     // CS matriz 1
-#define CS2_PIN       4      // CS matriz 2 (ex HC-SR04, sensor eliminado)
+// Pinout por placa. Para ESP32-C3 SuperMini se usan GPIOs disponibles
+// en el header y se evitan GPIO18/19 (USB) y pines de strapping.
+#if defined(BOARD_ESP32C3_SUPERMINI)
+  #define CLK_PIN     4      // Reloj compartido por ambas matrices
+  #define DATA_PIN    6      // Datos compartido por ambas matrices
+  #define CS_PIN      5      // CS matriz 1
+  #define CS2_PIN     7      // CS matriz 2
+#else
+  #define CLK_PIN     18     // Reloj compartido por ambas matrices
+  #define DATA_PIN    17     // Datos compartido por ambas matrices
+  #define CS_PIN      16     // CS matriz 1
+  #define CS2_PIN     4      // CS matriz 2 (ex HC-SR04, sensor eliminado)
+#endif
 #define ESPACIO_CHAR  2      // Columnas huecas entre caracteres
 #define ANCHO_TOTAL   64     // 32 + 32 columnas combinadas
 
