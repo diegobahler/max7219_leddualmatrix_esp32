@@ -12,14 +12,16 @@ Firmware para ESP32 con dos paneles independientes MAX7219 tipo FC-16, cuatro m�
 
 ## Hardware y pines
 
-| Señal | GPIO ESP32 |
-| --- | ---: |
-| CLK compartido | 18 |
-| DIN compartido | 17 |
-| CS panel 1 | 16 |
-| CS panel 2 | 4 |
+Cada panel usa cuatro módulos encadenados y se configura como `FC16_HW`. El segundo panel se trata como girado 180° en el renderizado. Verificá alimentación, orientación y conexiones de tu módulo antes de energizarlo. Usá una fuente adecuada para los paneles y masa común con el ESP32.
 
-Cada panel usa cuatro módulos encadenados y se configura como `FC16_HW`. El segundo panel se trata como girado 180° en el renderizado. Verificá alimentación, orientación y conexiones de tu módulo antes de energizarlo.
+| Señal | ESP32 clásico | ESP32-C3 SuperMini (perfil de prueba) |
+| --- | ---: | ---: |
+| CLK compartido | GPIO 18 | GPIO 4 |
+| DIN compartido | GPIO 17 | GPIO 6 |
+| CS panel 1 | GPIO 16 | GPIO 5 |
+| CS panel 2 | GPIO 4 | GPIO 7 |
+
+El perfil C3 evita GPIO18/19 (USB) y los pines de strapping habituales. Confirmá las etiquetas GPIO de tu revisión de SuperMini; el firmware no verifica el cableado. Algunas placas MAX7219 no reconocen de forma fiable señales de 3,3 V: si hay fallos de comunicación, probá un adaptador de nivel lógico.
 
 ## Compilar y cargar
 
@@ -31,7 +33,7 @@ pio run --target upload
 pio device monitor
 ```
 
-La configuración de placa está en `platformio.ini` (`esp32dev`, framework Arduino). Dependencias: MD_Parola, MD_MAX72XX y ArduinoJson.
+La configuración de placa está en `platformio.ini` (framework Arduino). Para ESP32 clásico: `pio run -e esp32dev`; para ESP32-C3 SuperMini: `pio run -e esp32-c3-supermini`. Para cargar el perfil C3: `pio run -e esp32-c3-supermini --target upload`. Dependencias: MD_Parola, MD_MAX72XX y ArduinoJson.
 
 ## Archivos
 

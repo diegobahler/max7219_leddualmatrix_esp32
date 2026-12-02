@@ -12,7 +12,7 @@
 //  - Correccion de espejo activable con CORREGIR_ESPEJO.
 // ═══════════════════════════════════════════════════════════════════
 #include <Arduino.h>
-#include <MD_MAX72XX.h>
+#include <MD_MAX72xx.h>
 #include <MD_Parola.h>
 
 // --- Variables definidas en el .ino principal (SECCIONES 1 y 3) ---
