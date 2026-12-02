@@ -1,4 +1,3 @@
-te voy a pasar los 3 archivos del proyecto, empezando por matrizdual_textexp_v2.ino, luego efectos_matriz.h y ultimo pagina_web.h
 
 /*********************************************************************
  * WLEDMATRIX // CONTROL ROOM - textesp v1.2
